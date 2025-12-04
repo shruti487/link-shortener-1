@@ -1,0 +1,19 @@
+name: link_shortener
+description: A Flutter mobile application for shortening links and viewing analytics.
+publish_to: 'none'
+version: 1.0.0
+environment:
+  sdk: '>=2.12.0 <3.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^0.13.3
+  provider: ^5.0.0
+  qr_flutter: ^4.0.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/

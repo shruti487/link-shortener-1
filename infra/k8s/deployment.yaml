@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: link-shortener
+  labels:
+    app: link-shortener
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: link-shortener
+  template:
+    metadata:
+      labels:
+        app: link-shortener
+    spec:
+      containers:
+      - name: link-shortener-backend
+        image: your-docker-repo/link-shortener-backend:latest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: DATABASE_URL
+          value: "your-database-url"
+        - name: REDIS_URL
+          value: "your-redis-url"
+      - name: link-shortener-frontend
+        image: your-docker-repo/link-shortener-frontend:latest
+        ports:
+        - containerPort: 80
+      imagePullSecrets:
+      - name: regcred
